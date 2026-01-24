@@ -1,6 +1,8 @@
 
 
-all: out/sites.crt
+certs: out/sites.crt
+
+rootCA: out/rootCA.pem
 
 out:
 	mkdir out
@@ -25,7 +27,8 @@ out/sites.csr: out/sites.key
 	-subj "/C=CA/ST=None/L=Localhost/O=!!MasterSoftware/CN=!!Senior Localhost Development" \
 	-out out/sites.csr
 
-out/sites.crt: out/sites.csr out/rootCA.pem out/rootCA.key cfg/sites.ext
+# required out/rootCA.pem out/rootCA.key
+out/sites.crt: out/sites.csr cfg/sites.ext
 	openssl x509 -req -in out/sites.csr \
 	-CA out/rootCA.pem \
 	-CAkey out/rootCA.key \
@@ -38,7 +41,8 @@ out/sites.crt: out/sites.csr out/rootCA.pem out/rootCA.key cfg/sites.ext
 
 .PHONY: install_ca_systemwide
 # System CA store
-install_ca_systemwide: out/rootCA.pem
+# require rootCA to be ready
+install_ca_systemwide:
 	sudo cp out/rootCA.pem /usr/local/share/ca-certificates/local-root-ca.crt
 	sudo update-ca-certificates
 
@@ -56,7 +60,8 @@ install_sites: out/sites.key out/sites.crt
 
 .PHONY: install_nssdb
 # Chrome/Brave CA store
-install_nssdb: out/rootCA.pem
+# require rootCA to be ready
+install_nssdb:
 	certutil -d sql:$(HOME)/.pki/nssdb -A -t "TC,," -n "localhost-nginx-selfsigned" -i out/rootCA.pem
 
 .PHONY: install
