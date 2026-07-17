@@ -3,14 +3,9 @@
 Create root certificate and website certificates, optionally install em for preinstalled Nginx.
 Useful for local web development.
 
-Inspired by:
-
-- <https://deliciousbrains.com/ssl-certificate-authority-for-local-https-development/>
-- <https://stackoverflow.com/questions/7580508/getting-chrome-to-accept-a-self-signed-localhost-certificate/43666288#43666288>
-
 ## Prerequisites
 
-- Nginx installed
+- Nginx systemwide installed (like `apt install nginx` etc...)
 - Make
 
 ## Installation
@@ -49,7 +44,7 @@ The root certificate will be used next two ways:
   make certs
   ```
 
-- Install rootCA systemwide and nginx certificates:
+- Install rootCA systemwide (`/usr/local/share/ca-certificates/local-root-ca.crt`), nginx certificates (`/etc/ssl/private/nginx-selfsigned.key` and `/etc/ssl/certs/nginx-selfsigned.crt`) and nssdb (`~/.pki/nssdb`):
 
   ```sh
   make install
@@ -74,6 +69,15 @@ The root certificate will be used next two ways:
   make certs
   ```
 
+Now modify `/etc/ssl/private/nginx-selfsigned.key` and `/etc/ssl/certs/nginx-selfsigned.crt` with command:
+
 - ```sh
   make install_sites
   ```
+
+## Credits
+
+Inspired by:
+
+- <https://deliciousbrains.com/ssl-certificate-authority-for-local-https-development/>
+- <https://stackoverflow.com/questions/7580508/getting-chrome-to-accept-a-self-signed-localhost-certificate/43666288#43666288>
